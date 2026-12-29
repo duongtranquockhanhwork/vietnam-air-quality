@@ -1,0 +1,286 @@
+# Stations come from the OpenAQ archive (https://openaq.org).
+# kind is my own grouping, based on station names; the archive does not state it.
+#       reference = US diplomatic post monitor
+#       network   = fixed station in Hanoi
+#       community = privately run sensor
+# valid_from drops readings taken before a sensor was moved to its current address.
+
+[[station]]
+id = 7441
+name = "US Embassy Hanoi"
+city = "Hanoi"
+kind = "reference"
+
+[[station]]
+id = 7440
+name = "US Consulate HCMC"
+city = "Ho Chi Minh City"
+kind = "reference"
+
+[[station]]
+id = 2161290
+name = "An Khanh"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161291
+name = "Cau Dien"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161292
+name = "Luu Quang Vu"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161293
+name = "Chuc Son"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161294
+name = "Cung Thieu Nhi"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161295
+name = "Dam Trau"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161296
+name = "Dao Duy Tu"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161297
+name = "Doi Binh"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161298
+name = "Dong Kinh Nghia Thuc"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161299
+name = "Hang Dau"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161300
+name = "Hoan Kiem"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161301
+name = "Khuong Trung"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161302
+name = "Kim Bai"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161303
+name = "Kim Lien"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161304
+name = "Le Truc"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161305
+name = "Lien Quan"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161306
+name = "Minh Khai (Bac Tu Liem)"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161307
+name = "My Dinh"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161308
+name = "Pham Van Dong"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161309
+name = "Phap Van"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161310
+name = "Quang Phu Cau"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161311
+name = "Sai Son"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161312
+name = "Soc Son"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161313
+name = "Tan Mai"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161314
+name = "Tay Ho Tay"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161315
+name = "Tay Mo"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161316
+name = "Thanh Cong"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161317
+name = "Thanh Xuan (Soc Son)"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161318
+name = "Tu Lien"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161319
+name = "Van Dinh"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161320
+name = "Van Ha"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161321
+name = "Van Quan"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161322
+name = "Vong La"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 2161323
+name = "Xuan Mai"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 4946811
+name = "556 Nguyen Van Cu"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 4946812
+name = "Nhan Chinh Park"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 4946813
+name = "HUST, Giai Phong"
+city = "Hanoi"
+kind = "network"
+
+[[station]]
+id = 6123215
+name = "Ocean Park"
+city = "Hanoi"
+kind = "community"
+
+# This sensor sat on a 13th floor in Thu Duc until 2025-02-13, then moved about 9 km
+# to Cach Mang Thang 8 street. The two periods are not comparable.
+[[station]]
+id = 3276359
+name = "CMT8 street"
+city = "Ho Chi Minh City"
+kind = "community"
+valid_from = 2025-02-13
+
+# Grid points for the CAMS (air quality) and ERA5 (weather) model data.
+[[city]]
+name = "Hanoi"
+lat = 21.03
+lon = 105.85
+
+[[city]]
+name = "Hai Phong"
+lat = 20.86
+lon = 106.68
+
+[[city]]
+name = "Hue"
+lat = 16.46
+lon = 107.59
+
+[[city]]
+name = "Da Nang"
+lat = 16.05
+lon = 108.21
+
+[[city]]
+name = "Ho Chi Minh City"
+lat = 10.78
+lon = 106.70
+
+[[city]]
+name = "Can Tho"
+lat = 10.03
+lon = 105.78

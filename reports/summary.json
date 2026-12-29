@@ -1,0 +1,1057 @@
+{
+  "years": [
+    {
+      "city": "Hanoi",
+      "source": "local",
+      "year": 2025,
+      "pm25": 37.4,
+      "days": 350
+    },
+    {
+      "city": "Hanoi",
+      "source": "local",
+      "year": 2026,
+      "pm25": 38.1,
+      "days": 359
+    },
+    {
+      "city": "Hanoi",
+      "source": "reference",
+      "year": 2020,
+      "pm25": 43.2,
+      "days": 336
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "source": "local",
+      "year": 2026,
+      "pm25": 29.8,
+      "days": 359
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "source": "reference",
+      "year": 2020,
+      "pm25": 23.1,
+      "days": 346
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "source": "reference",
+      "year": 2021,
+      "pm25": 22.3,
+      "days": 313
+    }
+  ],
+  "season": [
+    {
+      "city": "Hanoi",
+      "month": 1,
+      "pm25": 68.4,
+      "years": 9
+    },
+    {
+      "city": "Hanoi",
+      "month": 2,
+      "pm25": 51.5,
+      "years": 6
+    },
+    {
+      "city": "Hanoi",
+      "month": 3,
+      "pm25": 46.9,
+      "years": 5
+    },
+    {
+      "city": "Hanoi",
+      "month": 4,
+      "pm25": 40.6,
+      "years": 5
+    },
+    {
+      "city": "Hanoi",
+      "month": 5,
+      "pm25": 31.0,
+      "years": 5
+    },
+    {
+      "city": "Hanoi",
+      "month": 6,
+      "pm25": 30.5,
+      "years": 5
+    },
+    {
+      "city": "Hanoi",
+      "month": 7,
+      "pm25": 23.0,
+      "years": 6
+    },
+    {
+      "city": "Hanoi",
+      "month": 8,
+      "pm25": 26.9,
+      "years": 5
+    },
+    {
+      "city": "Hanoi",
+      "month": 9,
+      "pm25": 33.8,
+      "years": 7
+    },
+    {
+      "city": "Hanoi",
+      "month": 10,
+      "pm25": 44.8,
+      "years": 7
+    },
+    {
+      "city": "Hanoi",
+      "month": 11,
+      "pm25": 54.9,
+      "years": 8
+    },
+    {
+      "city": "Hanoi",
+      "month": 12,
+      "pm25": 65.9,
+      "years": 7
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 1,
+      "pm25": 35.7,
+      "years": 6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 2,
+      "pm25": 29.2,
+      "years": 6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 3,
+      "pm25": 22.0,
+      "years": 5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 4,
+      "pm25": 21.8,
+      "years": 6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 5,
+      "pm25": 21.4,
+      "years": 7
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 6,
+      "pm25": 20.8,
+      "years": 5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 7,
+      "pm25": 18.0,
+      "years": 4
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 8,
+      "pm25": 18.1,
+      "years": 5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 9,
+      "pm25": 20.2,
+      "years": 5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 10,
+      "pm25": 27.0,
+      "years": 5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 11,
+      "pm25": 31.8,
+      "years": 6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "month": 12,
+      "pm25": 33.7,
+      "years": 5
+    }
+  ],
+  "hours": [
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 0,
+      "pm25": 32.3
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 1,
+      "pm25": 32.0
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 2,
+      "pm25": 33.2
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 3,
+      "pm25": 33.2
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 4,
+      "pm25": 33.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 5,
+      "pm25": 34.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 6,
+      "pm25": 35.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 7,
+      "pm25": 35.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 8,
+      "pm25": 34.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 9,
+      "pm25": 32.8
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 10,
+      "pm25": 31.0
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 11,
+      "pm25": 30.3
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 12,
+      "pm25": 28.8
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 13,
+      "pm25": 26.9
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 14,
+      "pm25": 26.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 15,
+      "pm25": 26.4
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 16,
+      "pm25": 27.8
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 17,
+      "pm25": 30.5
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 18,
+      "pm25": 34.7
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 19,
+      "pm25": 37.5
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 20,
+      "pm25": 37.5
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 21,
+      "pm25": 35.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 22,
+      "pm25": 33.7
+    },
+    {
+      "city": "Hanoi",
+      "season": "May-Oct",
+      "hour": 23,
+      "pm25": 32.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 0,
+      "pm25": 55.5
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 1,
+      "pm25": 54.7
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 2,
+      "pm25": 55.7
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 3,
+      "pm25": 56.4
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 4,
+      "pm25": 57.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 5,
+      "pm25": 58.3
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 6,
+      "pm25": 59.5
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 7,
+      "pm25": 59.5
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 8,
+      "pm25": 59.0
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 9,
+      "pm25": 57.7
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 10,
+      "pm25": 55.7
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 11,
+      "pm25": 53.9
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 12,
+      "pm25": 52.3
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 13,
+      "pm25": 49.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 14,
+      "pm25": 46.9
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 15,
+      "pm25": 47.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 16,
+      "pm25": 49.8
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 17,
+      "pm25": 53.8
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 18,
+      "pm25": 59.2
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 19,
+      "pm25": 61.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 20,
+      "pm25": 59.6
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 21,
+      "pm25": 57.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 22,
+      "pm25": 56.1
+    },
+    {
+      "city": "Hanoi",
+      "season": "Nov-Apr",
+      "hour": 23,
+      "pm25": 55.6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 0,
+      "pm25": 19.7
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 1,
+      "pm25": 20.6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 2,
+      "pm25": 20.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 3,
+      "pm25": 21.1
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 4,
+      "pm25": 22.5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 5,
+      "pm25": 24.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 6,
+      "pm25": 25.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 7,
+      "pm25": 26.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 8,
+      "pm25": 23.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 9,
+      "pm25": 21.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 10,
+      "pm25": 20.2
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 11,
+      "pm25": 18.7
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 12,
+      "pm25": 17.6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 13,
+      "pm25": 17.1
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 14,
+      "pm25": 17.4
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 15,
+      "pm25": 18.4
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 16,
+      "pm25": 19.6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 17,
+      "pm25": 21.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 18,
+      "pm25": 21.3
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 19,
+      "pm25": 22.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 20,
+      "pm25": 21.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 21,
+      "pm25": 21.2
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 22,
+      "pm25": 21.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "May-Oct",
+      "hour": 23,
+      "pm25": 20.5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 0,
+      "pm25": 22.7
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 1,
+      "pm25": 24.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 2,
+      "pm25": 26.1
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 3,
+      "pm25": 28.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 4,
+      "pm25": 30.1
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 5,
+      "pm25": 32.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 6,
+      "pm25": 36.5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 7,
+      "pm25": 38.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 8,
+      "pm25": 37.6
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 9,
+      "pm25": 36.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 10,
+      "pm25": 34.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 11,
+      "pm25": 32.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 12,
+      "pm25": 31.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 13,
+      "pm25": 30.7
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 14,
+      "pm25": 28.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 15,
+      "pm25": 27.4
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 16,
+      "pm25": 25.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 17,
+      "pm25": 25.3
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 18,
+      "pm25": 25.8
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 19,
+      "pm25": 25.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 20,
+      "pm25": 25.4
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 21,
+      "pm25": 24.5
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 22,
+      "pm25": 23.9
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "season": "Nov-Apr",
+      "hour": 23,
+      "pm25": 23.8
+    }
+  ],
+  "exceed": [
+    {
+      "city": "Hanoi",
+      "source": "local",
+      "days": 1007,
+      "first_day": "2024-01-30",
+      "last_day": "2026-12-25",
+      "over_who": 0.8887785501489573,
+      "over_vn": 0.19463753723932473
+    },
+    {
+      "city": "Hanoi",
+      "source": "reference",
+      "days": 2086,
+      "first_day": "2016-11-10",
+      "last_day": "2025-04-09",
+      "over_who": 0.9544582933844679,
+      "over_vn": 0.31208053691275167
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "source": "local",
+      "days": 657,
+      "first_day": "2025-02-13",
+      "last_day": "2026-12-25",
+      "over_who": 0.9802130898021308,
+      "over_vn": 0.0624048706240487
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "source": "reference",
+      "days": 1808,
+      "first_day": "2016-11-10",
+      "last_day": "2023-07-15",
+      "over_who": 0.8191371681415929,
+      "over_vn": 0.0293141592920354
+    }
+  ],
+  "model": [
+    {
+      "city": "Hanoi",
+      "source": "local",
+      "days": 734,
+      "first_day": "2024-12-07",
+      "last_day": "2026-12-25",
+      "model_mean": 49.27943344797247,
+      "measured_mean": 38.49545134944424,
+      "correlation": 0.6237536803974998,
+      "mean_abs_error": 17.542722054453385
+    },
+    {
+      "city": "Hanoi",
+      "source": "reference",
+      "days": 98,
+      "first_day": "2024-12-07",
+      "last_day": "2025-04-09",
+      "model_mean": 56.1280612199485,
+      "measured_mean": 55.504709040589695,
+      "correlation": 0.7256304159211844,
+      "mean_abs_error": 16.70331152457518
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "source": "local",
+      "days": 657,
+      "first_day": "2025-02-13",
+      "last_day": "2026-12-25",
+      "model_mean": 28.776388879886213,
+      "measured_mean": 31.20851898440145,
+      "correlation": 0.2796559897721088,
+      "mean_abs_error": 10.375869373010426
+    }
+  ],
+  "cities": [
+    {
+      "city": "Hanoi",
+      "model": 48.3,
+      "days": 365
+    },
+    {
+      "city": "Can Tho",
+      "model": 29.2,
+      "days": 365
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "model": 28.5,
+      "days": 365
+    },
+    {
+      "city": "Hai Phong",
+      "model": 26.3,
+      "days": 365
+    },
+    {
+      "city": "Hue",
+      "model": 19.0,
+      "days": 365
+    },
+    {
+      "city": "Da Nang",
+      "model": 17.4,
+      "days": 365
+    }
+  ],
+  "agreement": [
+    {
+      "city": "Hanoi",
+      "days": 343,
+      "reference_mean": 46.88734782195693,
+      "local_mean": 31.818870454840532,
+      "correlation": 0.91261574806259
+    }
+  ],
+  "cleaning": [
+    {
+      "city": "Hanoi",
+      "year": 2016,
+      "naive_mean": 70.35395308427454,
+      "clean_mean": 70.35395308427451,
+      "rejected_hours": 0.07846277021617294
+    },
+    {
+      "city": "Hanoi",
+      "year": 2017,
+      "naive_mean": 41.64139474444126,
+      "clean_mean": 41.58135813148796,
+      "rejected_hours": 0.04185661002900953
+    },
+    {
+      "city": "Hanoi",
+      "year": 2018,
+      "naive_mean": 40.69298137601971,
+      "clean_mean": 40.643266122825956,
+      "rejected_hours": 0.11964769647696477
+    },
+    {
+      "city": "Hanoi",
+      "year": 2019,
+      "naive_mean": 52.3795392424834,
+      "clean_mean": 51.27846889952153,
+      "rejected_hours": 0.38774314506679164
+    },
+    {
+      "city": "Hanoi",
+      "year": 2020,
+      "naive_mean": 43.50901066568591,
+      "clean_mean": 43.32840922964229,
+      "rejected_hours": 0.027081601140277942
+    },
+    {
+      "city": "Hanoi",
+      "year": 2021,
+      "naive_mean": 42.37494965767217,
+      "clean_mean": 42.454398708636,
+      "rejected_hours": 0.04046466602129719
+    },
+    {
+      "city": "Hanoi",
+      "year": 2022,
+      "naive_mean": 51.35422077922078,
+      "clean_mean": 51.35422077922078,
+      "rejected_hours": 0.32456140350877194
+    },
+    {
+      "city": "Hanoi",
+      "year": 2023,
+      "naive_mean": 41.87174490699734,
+      "clean_mean": 41.84209594618517,
+      "rejected_hours": 0.024857586742620404
+    },
+    {
+      "city": "Hanoi",
+      "year": 2024,
+      "naive_mean": 43.66029371016902,
+      "clean_mean": 43.65424574040726,
+      "rejected_hours": 0.17051591405262553
+    },
+    {
+      "city": "Hanoi",
+      "year": 2025,
+      "naive_mean": 55.06666666666667,
+      "clean_mean": 54.88427561837456,
+      "rejected_hours": 0.034541577825159916
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2016,
+      "naive_mean": 39.441477749790096,
+      "clean_mean": 39.44147774979007,
+      "rejected_hours": 0.04643714971977582
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2017,
+      "naive_mean": 51.47490958408678,
+      "clean_mean": 29.91711229946523,
+      "rejected_hours": 0.11181978558827521
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2018,
+      "naive_mean": 45.4013440091507,
+      "clean_mean": 25.88784234168961,
+      "rejected_hours": 0.0711978465679677
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2019,
+      "naive_mean": 58.56508643268727,
+      "clean_mean": 26.523021001615508,
+      "rejected_hours": 0.13557546840451531
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2020,
+      "naive_mean": 25.37516402242634,
+      "clean_mean": 23.095833333333335,
+      "rejected_hours": 0.0050929764301788465
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2021,
+      "naive_mean": 29.34731543624161,
+      "clean_mean": 22.29423948220065,
+      "rejected_hours": 0.04393564356435643
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2022,
+      "naive_mean": 135.2753519446433,
+      "clean_mean": 24.286214324178783,
+      "rejected_hours": 0.356994459833795
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2023,
+      "naive_mean": 389.6228350045579,
+      "clean_mean": 21.382135922330097,
+      "rejected_hours": 0.52066269545793
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2024,
+      "naive_mean": null,
+      "clean_mean": null,
+      "rejected_hours": 1.0
+    },
+    {
+      "city": "Ho Chi Minh City",
+      "year": 2025,
+      "naive_mean": null,
+      "clean_mean": null,
+      "rejected_hours": 1.0
+    }
+  ],
+  "issues": [
+    {
+      "issue": "valid",
+      "hours": 276761
+    },
+    {
+      "issue": "sentinel",
+      "hours": 24303
+    },
+    {
+      "issue": "before_move",
+      "hours": 1284
+    },
+    {
+      "issue": "stuck",
+      "hours": 253
+    },
+    {
+      "issue": "out_of_range",
+      "hours": 50
+    },
+    {
+      "issue": "spike",
+      "hours": 3
+    }
+  ],
+  "readings": {
+    "n": 593407,
+    "newest": "2026-12-26 00:00:00+07"
+  },
+  "generated_at": "2026-12-29 06:25 UTC"
+}

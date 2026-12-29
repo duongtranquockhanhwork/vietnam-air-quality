@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vietnam air quality: PM2.5</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Vietnam air quality</h1>
+    <p class="sub">Fine dust (PM2.5) measured at stations, next to what a global model says</p>
+  </div>
+  <div class="switch" role="group" aria-label="City" id="city-switch"></div>
+</header>
+
+<main>
+  <section class="tiles" id="tiles" aria-label="Key figures"></section>
+
+  <section class="card wide">
+    <div class="card-head">
+      <div><h2>Daily PM2.5: measured and modelled</h2><p id="timeline-note" class="note"></p></div>
+      <div class="switch small" role="group" aria-label="Period" id="range-switch"></div>
+    </div>
+    <div class="legend" id="timeline-legend"></div>
+    <div id="timeline" class="chart"></div>
+    <details><summary>Last 30 days as a table</summary><div id="timeline-table"></div></details>
+  </section>
+
+  <section class="card wide">
+    <h2>Monthly mean, µg/m³</h2>
+    <p class="note">Months with fewer than 15 valid days are blank. The two groups come from different instruments, so compare months within a group.</p>
+    <div id="heatmap" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>Hour of the day</h2>
+    <p class="note">Mean at the US monitor, 2016 onwards, local time.</p>
+    <div class="legend" id="hours-legend"></div>
+    <div id="hours" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>Six cities in the CAMS model</h2>
+    <p class="note">Modelled, not measured. Mean from December 2025 to November 2026, µg/m³.</p>
+    <div id="cities" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>Forecasting tomorrow: average error</h2>
+    <p class="note" id="forecast-note"></p>
+    <div id="scores" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>Next day at each active station</h2>
+    <p class="note">Ridge model with an 80% range. The archive runs about three days behind, so this shows the model working, not a public warning.</p>
+    <div id="latest"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Data quality</h2>
+    <div class="split">
+      <div><p class="note">Station hours by check result, all stations.</p><div id="issues"></div></div>
+      <div><p class="note">Valid days per station. Below 90 days a station is left out of the city value.</p><div id="stations" class="scroll"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Measured data: <a href="https://openaq.org">OpenAQ</a> archive on AWS, from US diplomatic posts, fixed stations in Hanoi and community sensors.
+  Model data: CAMS and ERA5 by ECMWF / Copernicus, via <a href="https://open-meteo.com">Open-Meteo</a> open data (CC BY 4.0).</p>
+  <p id="built"></p>
+</footer>
+<div id="tooltip" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

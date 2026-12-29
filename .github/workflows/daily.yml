@@ -1,0 +1,53 @@
+name: Daily update
+
+# Refreshes the warehouse and publishes the dashboard to GitHub Pages.
+# One-time setup: Settings > Pages > Source > "GitHub Actions".
+
+on:
+  schedule:
+    - cron: "30 23 * * *" # 06:30 in Vietnam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+
+      # The warehouse is kept between runs, so only new and changed files are downloaded.
+      # If the cache has expired, the pipeline rebuilds everything from the source.
+      - uses: actions/cache/restore@v6
+        with:
+          path: data
+          key: warehouse-${{ github.run_id }}
+          restore-keys: warehouse-
+      - run: vnair run
+      - uses: actions/cache/save@v6
+        with:
+          path: data
+          key: warehouse-${{ github.run_id }}
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dashboard
+      - id: deploy
+        uses: actions/deploy-pages@v5
