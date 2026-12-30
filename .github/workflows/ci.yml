@@ -10,13 +10,18 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"] # the oldest supported version and a recent one
+    env:
+      CHROME_PATH: /usr/bin/google-chrome # comes with the runner; the dashboard tests use it
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,page]"
       - run: ruff check .
       - run: pytest
