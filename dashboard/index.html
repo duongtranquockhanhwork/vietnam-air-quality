@@ -3,78 +3,210 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vietnam air quality: PM2.5</title>
+<title>Vietnam air quality: PM2.5 in Hanoi and Ho Chi Minh City</title>
+<meta name="description" content="Fine dust (PM2.5) in Hanoi and Ho Chi Minh City: ten years of cleaned station readings, a comparison with the CAMS model, and an estimate for today and the next three days.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>
+// Before the first paint, so that a saved theme does not flash.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme) document.documentElement.dataset.theme = theme;
+} catch { /* storage is off: follow the system */ }
+</script>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Vietnam air quality</h1>
-    <p class="sub">Fine dust (PM2.5) measured at stations, next to what a global model says</p>
+<a class="skip" href="#main" data-text="skip"></a>
+
+<header class="bar">
+  <a class="brand" href="#today"><img src="icon.svg" alt="" width="28" height="28"><span data-text="title"></span></a>
+  <nav>
+    <a href="#today" data-text="navToday"></a>
+    <a href="#days" data-text="navYear"></a>
+    <a href="#places" data-text="navPlaces"></a>
+    <a href="#estimates" data-text="navEstimate"></a>
+    <a href="#quality" data-text="navData"></a>
+  </nav>
+  <div class="switch" id="city-switch" role="group" data-label="city"></div>
+  <div class="tools">
+    <div class="switch" id="language-switch" role="group" data-label="language"></div>
+    <button class="icon" id="theme" type="button">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z"/><circle cx="10" cy="10" r="7.2"/></svg>
+    </button>
+    <a class="icon" href="https://github.com/duongtranquockhanhwork/vietnam-air-quality" data-label="code">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5L2.5 10L7 15M13 5L17.5 10L13 15"/></svg>
+    </a>
   </div>
-  <div class="switch" role="group" aria-label="City" id="city-switch"></div>
 </header>
 
-<main>
-  <section class="tiles" id="tiles" aria-label="Key figures"></section>
+<main id="main">
+  <p class="notice" id="stale" hidden></p>
 
-  <section class="card wide">
+  <section id="today" class="card hero">
+    <div class="view">
+      <div class="scene" id="scene"></div>
+      <div class="now" aria-live="polite">
+        <h1 id="now-city"></h1>
+        <p id="now-when"></p>
+        <div class="reading">
+          <strong id="now-value"></strong>
+          <p class="level-now" id="now-level"></p>
+          <p data-text="unit"></p>
+        </div>
+        <p id="now-range"></p>
+        <p id="now-compare"></p>
+        <p id="now-advice"></p>
+      </div>
+      <p class="scene-note" data-text="sceneNote"></p>
+    </div>
+    <div class="strip" id="strip" role="group" data-label="stripLabel"></div>
+    <div class="strip-legend" id="strip-legend"></div>
+    <p class="note" id="strip-note"></p>
+  </section>
+
+  <section>
+    <h2 data-text="tilesTitle"></h2>
+    <p class="note" id="tiles-note"></p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section id="days" class="card">
     <div class="card-head">
-      <div><h2>Daily PM2.5: measured and modelled</h2><p id="timeline-note" class="note"></p></div>
-      <div class="switch small" role="group" aria-label="Period" id="range-switch"></div>
+      <h2 data-text="yearTitle"></h2>
+      <div class="switch" id="year-switch" role="group" data-label="year"></div>
     </div>
-    <div class="legend" id="timeline-legend"></div>
-    <div id="timeline" class="chart"></div>
-    <details><summary>Last 30 days as a table</summary><div id="timeline-table"></div></details>
-  </section>
-
-  <section class="card wide">
-    <h2>Monthly mean, µg/m³</h2>
-    <p class="note">Months with fewer than 15 valid days are blank. The two groups come from different instruments, so compare months within a group.</p>
-    <div id="heatmap" class="chart"></div>
-  </section>
-
-  <section class="card">
-    <h2>Hour of the day</h2>
-    <p class="note">Mean at the US monitor, 2016 onwards, local time.</p>
-    <div class="legend" id="hours-legend"></div>
-    <div id="hours" class="chart"></div>
-  </section>
-
-  <section class="card">
-    <h2>Six cities in the CAMS model</h2>
-    <p class="note">Modelled, not measured. Mean from December 2025 to November 2026, µg/m³.</p>
-    <div id="cities" class="chart"></div>
-  </section>
-
-  <section class="card">
-    <h2>Forecasting tomorrow: average error</h2>
-    <p class="note" id="forecast-note"></p>
-    <div id="scores" class="chart"></div>
-  </section>
-
-  <section class="card">
-    <h2>Next day at each active station</h2>
-    <p class="note">Ridge model with an 80% range. The archive runs about three days behind, so this shows the model working, not a public warning.</p>
-    <div id="latest"></div>
-  </section>
-
-  <section class="card wide">
-    <h2>Data quality</h2>
-    <div class="split">
-      <div><p class="note">Station hours by check result, all stations.</p><div id="issues"></div></div>
-      <div><p class="note">Valid days per station. Below 90 days a station is left out of the city value.</p><div id="stations" class="scroll"></div></div>
+    <p class="note" id="calendar-note"></p>
+    <div class="year">
+      <div id="calendar"></div>
+      <div>
+        <h3 id="levels-title"></h3>
+        <div id="levels"></div>
+      </div>
     </div>
+    <details><summary data-text="asTable"></summary><div id="calendar-table"></div></details>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-text="trendTitle"></h2>
+      <div class="switch" id="range-switch" role="group" data-label="period"></div>
+    </div>
+    <p class="note" id="trend-note"></p>
+    <div id="trend-legend"></div>
+    <div class="chart" id="trend"></div>
+    <details><summary data-text="lastTable"></summary><div id="trend-table"></div></details>
+  </section>
+
+  <div class="columns">
+    <section class="card">
+      <h2 data-text="monthsTitle"></h2>
+      <p class="note" data-text="monthsNote"></p>
+      <div id="months"></div>
+      <div id="months-legend"></div>
+    </section>
+    <div class="stack">
+      <section class="card">
+        <h2 data-text="hoursTitle"></h2>
+        <p class="note" id="hours-note"></p>
+        <div id="hours-legend"></div>
+        <div class="chart" id="hours"></div>
+        <details><summary data-text="asTable"></summary><div id="hours-table"></div></details>
+      </section>
+      <section class="card">
+        <h2 data-text="citiesTitle"></h2>
+        <p class="note" id="cities-note"></p>
+        <div id="cities"></div>
+      </section>
+    </div>
+  </div>
+
+  <section id="places" class="card">
+    <h2 data-text="placesTitle"></h2>
+    <p class="note" id="places-note"></p>
+    <div id="places-legend"></div>
+    <div class="places">
+      <div class="map" id="map"></div>
+      <ul class="bars ranking" id="ranking"></ul>
+    </div>
+  </section>
+
+  <section id="estimates" class="stack">
+    <div class="card">
+      <h2 data-text="errorTitle"></h2>
+      <p class="note" id="errors-note"></p>
+      <div id="errors-legend"></div>
+      <p class="axis-title" data-text="errorAxis"></p>
+      <div class="chart" id="errors"></div>
+      <details><summary data-text="asTable"></summary><div id="errors-table"></div></details>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 data-text="replayTitle"></h2>
+        <div class="switch" id="ahead-switch" role="group" data-label="ahead"></div>
+      </div>
+      <p class="note" id="replay-note"></p>
+      <div id="replay-legend"></div>
+      <div class="chart" id="replay"></div>
+      <details><summary data-text="lastTable"></summary><div id="replay-table"></div></details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-text="backtestTitle"></h2>
+    <p class="note" id="backtest-note"></p>
+    <div id="backtest"></div>
+    <p class="note" id="backtest-transfer"></p>
+  </section>
+
+  <div class="columns" id="quality">
+    <section class="card">
+      <h2 data-text="checksTitle"></h2>
+      <p class="note" data-text="checksNote"></p>
+      <div id="checks"></div>
+    </section>
+    <section class="card">
+      <h2 data-text="cleaningTitle"></h2>
+      <p class="note" id="cleaning-note"></p>
+      <div id="cleaning-legend"></div>
+      <div id="cleaning"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 data-text="coverageTitle"></h2>
+    <p class="note" id="coverage-note"></p>
+    <div id="coverage-legend"></div>
+    <div id="coverage"></div>
   </section>
 </main>
 
 <footer>
-  <p>Measured data: <a href="https://openaq.org">OpenAQ</a> archive on AWS, from US diplomatic posts, fixed stations in Hanoi and community sensors.
-  Model data: CAMS and ERA5 by ECMWF / Copernicus, via <a href="https://open-meteo.com">Open-Meteo</a> open data (CC BY 4.0).</p>
-  <p id="built"></p>
+  <div>
+    <h2 data-text="limitsTitle"></h2>
+    <p id="limits-note"></p>
+  </div>
+  <div>
+    <h2 data-text="sourcesTitle"></h2>
+    <ul id="sources"></ul>
+    <p id="built"></p>
+  </div>
 </footer>
+
 <div id="tooltip" role="status" hidden></div>
+<noscript><p class="notice">This page draws its charts with JavaScript. The figures are also in the repository, in reports/.</p></noscript>
+
+<!-- Plain scripts instead of modules, so that the page also opens with a double click. -->
 <script src="data.js"></script>
+<script src="basemap.js"></script>
+<script src="i18n.js"></script>
+<script src="air.js"></script>
+<script src="charts.js"></script>
+<script src="scene.js"></script>
+<script src="today.js"></script>
+<script src="history.js"></script>
+<script src="places.js"></script>
+<script src="estimates.js"></script>
+<script src="quality.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
