@@ -1,8 +1,8 @@
 name: Daily update
 
 # Refreshes the warehouse and publishes the dashboard to GitHub Pages.
-# One-time setup: Settings > Pages > Source > "GitHub Actions". Until then the pipeline still
-# runs, and only the publishing is skipped.
+# One-time setup: Settings > Pages > Source > "GitHub Actions". Until then the scheduled run
+# still refreshes the data and only skips the publishing, while a run started by hand fails.
 
 on:
   schedule:
@@ -22,8 +22,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
     outputs:
-      pages: ${{ steps.pages.outputs.enabled }}
+      pages: ${{ steps.pages.outputs.source }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -51,19 +54,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
-          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
-          if [ "$enabled" != "true" ]; then
-            echo "::notice::Not published: choose GitHub Actions as the source in Settings > Pages."
+          if source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>"$RUNNER_TEMP/error.txt"); then
+            echo "Pages source: $source"
+          elif grep -q "HTTP 404" "$RUNNER_TEMP/error.txt"; then
+            source=off
+          else
+            cat "$RUNNER_TEMP/error.txt"
+            exit 1
           fi
-      - if: steps.pages.outputs.enabled == 'true'
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          if [ "$source" != "workflow" ]; then
+            message="Not published: choose GitHub Actions as the source in Settings > Pages, then run this again."
+            # Someone who starts the run by hand wants the page, so a green tick would mislead them.
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "::error::$message"
+              exit 1
+            fi
+            echo "::notice::$message"
+          fi
+      - if: steps.pages.outputs.source == 'workflow'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dashboard
 
   deploy:
     needs: build
-    if: needs.build.outputs.pages == 'true'
+    if: needs.build.outputs.pages == 'workflow'
     runs-on: ubuntu-latest
     permissions:
       pages: write
