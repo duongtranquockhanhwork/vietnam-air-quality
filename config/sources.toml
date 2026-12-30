@@ -1,4 +1,5 @@
 # Stations come from the OpenAQ archive (https://openaq.org).
+# name_vi is the label on the Vietnamese page.
 # kind is my own grouping, based on station names; the archive does not state it.
 #       reference = US diplomatic post monitor
 #       network   = fixed station in Hanoi
@@ -8,240 +9,281 @@
 [[station]]
 id = 7441
 name = "US Embassy Hanoi"
+name_vi = "Đại sứ quán Mỹ"
 city = "Hanoi"
 kind = "reference"
 
 [[station]]
 id = 7440
 name = "US Consulate HCMC"
+name_vi = "Lãnh sự quán Mỹ"
 city = "Ho Chi Minh City"
 kind = "reference"
 
 [[station]]
 id = 2161290
 name = "An Khanh"
+name_vi = "An Khánh"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161291
 name = "Cau Dien"
+name_vi = "Cầu Diễn"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161292
 name = "Luu Quang Vu"
+name_vi = "Lưu Quang Vũ"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161293
 name = "Chuc Son"
+name_vi = "Chúc Sơn"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161294
 name = "Cung Thieu Nhi"
+name_vi = "Cung Thiếu nhi"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161295
 name = "Dam Trau"
+name_vi = "Đầm Trấu"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161296
 name = "Dao Duy Tu"
+name_vi = "Đào Duy Từ"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161297
 name = "Doi Binh"
+name_vi = "Đội Bình"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161298
 name = "Dong Kinh Nghia Thuc"
+name_vi = "Đông Kinh Nghĩa Thục"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161299
 name = "Hang Dau"
+name_vi = "Hàng Đậu"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161300
 name = "Hoan Kiem"
+name_vi = "Hoàn Kiếm"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161301
 name = "Khuong Trung"
+name_vi = "Khương Trung"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161302
 name = "Kim Bai"
+name_vi = "Kim Bài"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161303
 name = "Kim Lien"
+name_vi = "Kim Liên"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161304
 name = "Le Truc"
+name_vi = "Lê Trực"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161305
 name = "Lien Quan"
+name_vi = "Liên Quan"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161306
 name = "Minh Khai (Bac Tu Liem)"
+name_vi = "Minh Khai (Bắc Từ Liêm)"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161307
 name = "My Dinh"
+name_vi = "Mỹ Đình"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161308
 name = "Pham Van Dong"
+name_vi = "Phạm Văn Đồng"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161309
 name = "Phap Van"
+name_vi = "Pháp Vân"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161310
 name = "Quang Phu Cau"
+name_vi = "Quảng Phú Cầu"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161311
 name = "Sai Son"
+name_vi = "Sài Sơn"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161312
 name = "Soc Son"
+name_vi = "Sóc Sơn"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161313
 name = "Tan Mai"
+name_vi = "Tân Mai"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161314
 name = "Tay Ho Tay"
+name_vi = "Tây Hồ Tây"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161315
 name = "Tay Mo"
+name_vi = "Tây Mỗ"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161316
 name = "Thanh Cong"
+name_vi = "Thành Công"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161317
 name = "Thanh Xuan (Soc Son)"
+name_vi = "Thanh Xuân (Sóc Sơn)"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161318
 name = "Tu Lien"
+name_vi = "Tứ Liên"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161319
 name = "Van Dinh"
+name_vi = "Vân Đình"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161320
 name = "Van Ha"
+name_vi = "Vân Hà"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161321
 name = "Van Quan"
+name_vi = "Văn Quán"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161322
 name = "Vong La"
+name_vi = "Võng La"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 2161323
 name = "Xuan Mai"
+name_vi = "Xuân Mai"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 4946811
 name = "556 Nguyen Van Cu"
+name_vi = "556 Nguyễn Văn Cừ"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 4946812
 name = "Nhan Chinh Park"
+name_vi = "Công viên Nhân Chính"
 city = "Hanoi"
 kind = "network"
 
 [[station]]
 id = 4946813
 name = "HUST, Giai Phong"
+name_vi = "ĐH Bách khoa, Giải Phóng"
 city = "Hanoi"
 kind = "network"
 
+# The archive calls this sensor "Dragon" since 2026-10-23. Its coordinates did not change.
 [[station]]
 id = 6123215
 name = "Ocean Park"
+name_vi = "Ocean Park"
 city = "Hanoi"
 kind = "community"
 
@@ -250,6 +292,7 @@ kind = "community"
 [[station]]
 id = 3276359
 name = "CMT8 street"
+name_vi = "Đường Cách Mạng Tháng Tám"
 city = "Ho Chi Minh City"
 kind = "community"
 valid_from = 2025-02-13
@@ -257,30 +300,36 @@ valid_from = 2025-02-13
 # Grid points for the CAMS (air quality) and ERA5 (weather) model data.
 [[city]]
 name = "Hanoi"
+name_vi = "Hà Nội"
 lat = 21.03
 lon = 105.85
 
 [[city]]
 name = "Hai Phong"
+name_vi = "Hải Phòng"
 lat = 20.86
 lon = 106.68
 
 [[city]]
 name = "Hue"
+name_vi = "Huế"
 lat = 16.46
 lon = 107.59
 
 [[city]]
 name = "Da Nang"
+name_vi = "Đà Nẵng"
 lat = 16.05
 lon = 108.21
 
 [[city]]
 name = "Ho Chi Minh City"
+name_vi = "TP. Hồ Chí Minh"
 lat = 10.78
 lon = 106.70
 
 [[city]]
 name = "Can Tho"
+name_vi = "Cần Thơ"
 lat = 10.03
 lon = 105.78

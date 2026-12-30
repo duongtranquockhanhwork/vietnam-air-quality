@@ -14,11 +14,19 @@ HAVING count(pm25) >= 18;
 CREATE OR REPLACE TABLE station_coverage AS
 SELECT
     s.*,
+    p.lat,
+    p.lon,
     min(d.day) AS first_day,
     max(d.day) AS last_day,
     count(d.day) AS valid_days,
     count(d.day) >= 90 AS usable
 FROM dim_station s
+LEFT JOIN (
+    -- A sensor that moved is shown at its newest position.
+    SELECT location_id, arg_max(lat, measured_at) AS lat, arg_max(lon, measured_at) AS lon
+    FROM raw_measurement
+    GROUP BY ALL
+) p USING (location_id)
 LEFT JOIN station_day d USING (location_id)
 GROUP BY ALL;
 
@@ -44,6 +52,18 @@ SELECT
     avg(value) AS pm25
 FROM raw_grid
 WHERE dataset = 'cams_global' AND variable = 'pm2_5'
+GROUP BY ALL
+HAVING count(*) = 24;
+
+-- What each run said about the days after it. A 12:00 UTC run starts at 19:00 in Vietnam and is
+-- published before the next morning, the first one on which it can be used.
+CREATE OR REPLACE TABLE issued_day AS
+SELECT
+    city,
+    CAST(run_at AT TIME ZONE 'Asia/Ho_Chi_Minh' AS DATE) + 1 AS morning,
+    CAST(valid_at AT TIME ZONE 'Asia/Ho_Chi_Minh' AS DATE) AS day,
+    avg(value) AS pm25
+FROM raw_forecast
 GROUP BY ALL
 HAVING count(*) = 24;
 

@@ -88,3 +88,38 @@ JOIN (
 ) USING (location_id, year)
 JOIN dim_station USING (location_id)
 WHERE kind = 'reference';
+
+-- How a station reads next to the others on the same days: 0.2 means 20% higher. Plain averages
+-- would not be comparable, because the stations were active in different months.
+CREATE OR REPLACE TABLE report_station AS
+WITH usable_day AS (
+    SELECT c.city, c.kind, location_id, d.day, d.pm25
+    FROM station_day d
+    JOIN station_coverage c USING (location_id)
+    WHERE c.usable
+),
+compared AS (
+    SELECT a.location_id, a.pm25 / median(b.pm25) AS ratio
+    FROM usable_day a
+    JOIN usable_day b ON b.city = a.city AND b.day = a.day AND b.location_id <> a.location_id
+    WHERE b.kind <> 'reference'
+    GROUP BY a.location_id, a.day, a.pm25
+    HAVING count(*) >= 2
+)
+SELECT location_id, count(*) AS shared_days, median(ratio) - 1 AS difference
+FROM compared
+GROUP BY ALL
+HAVING count(*) >= 60;
+
+-- When each station was reporting.
+CREATE OR REPLACE TABLE report_station_month AS
+SELECT location_id, CAST(date_trunc('month', day) AS DATE) AS month, count(*) AS days
+FROM station_day
+GROUP BY ALL;
+
+-- The six cities in the model, over the last 12 complete months.
+CREATE OR REPLACE TABLE report_city_model AS
+SELECT city, avg(pm25) AS pm25, min(day) AS first_day, max(day) AS last_day
+FROM model_day, (SELECT date_trunc('month', max(day)) AS month_start FROM station_day)
+WHERE day >= month_start - INTERVAL 12 MONTH AND day < month_start
+GROUP BY ALL;

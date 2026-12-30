@@ -1,6 +1,6 @@
 """Load measured PM2.5 from the OpenAQ archive on AWS.
 
-The archive holds one gzipped CSV per station per day.
+The archive holds one gzipped CSV per station per day, released 72 hours after the day ends.
 """
 
 import csv
@@ -8,7 +8,6 @@ import gzip
 import io
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from itertools import batched
 
 import pandas as pd
 
@@ -54,13 +53,14 @@ def ingest(con, stations: list[Station]) -> int:
         listed = [obj for objects in pool.map(list_station, stations) for obj in objects]
         todo = db.pending(con, listed)
         log.info("OpenAQ: %d files in the archive, %d to load", len(listed), len(todo))
-        for batch in batched(todo, BATCH_SIZE):
+        for start in range(0, len(todo), BATCH_SIZE):
+            batch = todo[start : start + BATCH_SIZE]
             contents = pool.map(lambda o: s3.fetch(BUCKET, o.key), batch)
             rows = [
                 row
                 for obj, content in zip(batch, contents, strict=True)
                 for row in parse_file(content, obj.key)
             ]
-            db.replace_files(con, "raw_measurement", to_frame(rows), list(batch))
+            db.replace_files(con, "raw_measurement", to_frame(rows), batch)
             log.info("OpenAQ: loaded %d files, %d readings", len(batch), len(rows))
     return len(todo)

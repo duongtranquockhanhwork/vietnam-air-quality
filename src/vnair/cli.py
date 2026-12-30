@@ -4,7 +4,7 @@ import argparse
 import logging
 import sys
 
-from . import db, export, forecast, ingest_openaq, ingest_openmeteo, transform
+from . import db, export, forecast, ingest_openaq, ingest_openmeteo, outlook, transform
 from .config import load_sources
 
 
@@ -21,9 +21,10 @@ def main(argv: list[str] | None = None) -> int:
     if step in ("ingest", "run"):
         ingest_openaq.ingest(con, sources.stations)
         ingest_openmeteo.ingest(con, ingest_openmeteo.CAMS, sources.cities)
-        # Weather is only used by the forecast, which covers the two cities with long records.
-        long_record = [c for c in sources.cities if c.name in forecast.REFERENCE_STATIONS]
-        ingest_openmeteo.ingest(con, ingest_openmeteo.ERA5, long_record)
+        # Forecast runs and weather are only needed for the two cities that have stations.
+        with_stations = [c for c in sources.cities if c.name in forecast.REFERENCE_STATIONS]
+        ingest_openmeteo.ingest_runs(con, with_stations)
+        ingest_openmeteo.ingest(con, ingest_openmeteo.ERA5, with_stations)
     if step in ("transform", "run"):
         transform.build(con)
         failures = transform.check(con)
@@ -33,6 +34,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
     if step in ("forecast", "run"):
         forecast.run(con)
+        outlook.run(con)
     if step in ("export", "run"):
         export.run(con)
     return 0

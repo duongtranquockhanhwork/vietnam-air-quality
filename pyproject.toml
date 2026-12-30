@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vnair"
-version = "0.1.0"
+version = "0.2.0"
 description = "Air quality data pipeline and dashboard for Vietnamese cities"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [{ name = "Dương Trần Quốc Khánh" }]
 dependencies = [
@@ -23,6 +23,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+page = ["playwright>=1.45"] # tests of the dashboard in a browser
+map = ["shapely>=2"] # scripts/build_basemap.py
 
 [project.scripts]
 vnair = "vnair.cli:main"
@@ -38,7 +40,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

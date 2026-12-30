@@ -76,3 +76,27 @@ SELECT
     CASE WHEN m.value IS NULL THEN m.reading_issue ELSE j.issue END AS issue
 FROM hourly_mean m
 LEFT JOIN judged j USING (location_id, local_hour);
+
+-- Step 4: judge whole station days against the other stations in the city. A failing sensor can
+-- keep reporting almost clean air, which looks normal until it is seen next to its neighbours.
+-- Only low days are rejected: a high one can be a real local source, such as burning straw.
+CREATE OR REPLACE TEMP TABLE low_day AS
+WITH day_mean AS (
+    SELECT s.city, h.location_id, CAST(h.local_hour AS DATE) AS day, avg(h.pm25) AS pm25
+    FROM hourly h
+    JOIN dim_station s USING (location_id)
+    GROUP BY ALL
+    HAVING count(h.pm25) >= 18
+)
+SELECT a.location_id, a.day
+FROM day_mean a
+JOIN day_mean b ON b.city = a.city AND b.day = a.day AND b.location_id <> a.location_id
+GROUP BY a.location_id, a.day, a.pm25
+HAVING count(*) >= 2 AND median(b.pm25) > 20 AND a.pm25 < median(b.pm25) / 3;
+
+UPDATE hourly
+SET pm25 = NULL, issue = 'below_others'
+FROM low_day
+WHERE hourly.location_id = low_day.location_id
+  AND CAST(hourly.local_hour AS DATE) = low_day.day
+  AND hourly.pm25 IS NOT NULL;

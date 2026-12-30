@@ -1,43 +1,86 @@
-"""Write the dashboard data and the summary used by the README."""
+"""Write the dashboard data and the summary behind the README."""
 
 import json
-from datetime import UTC, datetime
 
-from .config import DASHBOARD_DATA, REPORTS_DIR
+import pandas as pd
+
+from . import reports
+from .config import DASHBOARD_DATA, TIMEZONE
 from .db import run_sql
 
-QUERIES = {
-    "daily": """
-        SELECT city, CAST(day AS VARCHAR) AS day, round(m.pm25, 1) AS model,
-               round(c.pm25, 1) AS measured, c.stations
-        FROM model_day m
-        LEFT JOIN (SELECT * FROM city_day WHERE source = 'local') c USING (city, day)
-        WHERE day >= DATE '2025-01-01' AND city IN ('Hanoi', 'Ho Chi Minh City')
-        ORDER BY city, day""",
-    "months": """
-        SELECT city, source, year, month, round(pm25, 1) AS pm25, days
-        FROM report_month ORDER BY city, source, year, month""",
-    "years": "SELECT city, source, year, round(pm25, 1) AS pm25, days "
-             "FROM report_year ORDER BY ALL",
-    "season": "SELECT city, month, round(pm25, 1) AS pm25, years FROM report_season ORDER BY ALL",
+# Results that both the README and the page use.
+SUMMARY = {
+    "years": "SELECT city, source, year, pm25, days FROM report_year ORDER BY ALL",
+    "season": "SELECT city, month, pm25, years FROM report_season ORDER BY ALL",
     "hours": "SELECT city, season, hour, round(pm25, 1) AS pm25 FROM report_hour ORDER BY ALL",
-    "exceed": "SELECT * REPLACE (CAST(first_day AS VARCHAR) AS first_day, "
-              "CAST(last_day AS VARCHAR) AS last_day) FROM report_exceed ORDER BY ALL",
-    "model": "SELECT * REPLACE (CAST(first_day AS VARCHAR) AS first_day, "
-             "CAST(last_day AS VARCHAR) AS last_day) FROM report_model ORDER BY ALL",
-    "cities": """
-        SELECT city, round(avg(pm25), 1) AS model, count(*) AS days
-        FROM model_day WHERE day BETWEEN DATE '2025-12-01' AND DATE '2026-11-30'
-        GROUP BY city ORDER BY model DESC""",
+    "exceed": "SELECT * FROM report_exceed ORDER BY ALL",
+    "model": "SELECT * FROM report_model ORDER BY ALL",
+    "city_model": "SELECT * FROM report_city_model ORDER BY pm25 DESC",
     "agreement": "SELECT * FROM report_agreement ORDER BY ALL",
     "cleaning": "SELECT * FROM report_cleaning ORDER BY ALL",
     "issues": """
         SELECT coalesce(issue, 'valid') AS issue, count(*) AS hours
         FROM hourly GROUP BY ALL ORDER BY hours DESC""",
     "stations": """
-        SELECT location_id AS id, name, city, kind, CAST(first_day AS VARCHAR) AS first_day,
-               CAST(last_day AS VARCHAR) AS last_day, valid_days, usable
-        FROM station_coverage ORDER BY city, kind DESC, valid_days DESC""",
+        SELECT location_id AS id, name, city, kind, first_day, last_day, valid_days, usable,
+               shared_days, difference
+        FROM station_coverage LEFT JOIN report_station USING (location_id)
+        ORDER BY city, kind DESC, valid_days DESC""",
+}
+
+# Larger tables that only the page uses.
+PAGE = {
+    "names": """
+        SELECT name, name_vi FROM dim_station UNION SELECT city, name_vi FROM dim_city
+        ORDER BY ALL""",
+    # A start date and one value per day. Days without data stay in the list as null.
+    "series": """
+        WITH values_by_day AS (
+            SELECT city, source, day, pm25, stations FROM city_day
+            UNION ALL
+            SELECT city, 'model', day, pm25, NULL FROM model_day
+            WHERE city IN (SELECT city FROM dim_station)
+        ),
+        calendar AS (
+            SELECT city, source, CAST(unnest(every_day) AS DATE) AS day
+            FROM (
+                SELECT city, source,
+                       generate_series(min(day), max(day), INTERVAL 1 DAY) AS every_day
+                FROM values_by_day GROUP BY ALL
+            )
+        )
+        SELECT city, source, min(day) AS start, list(round(pm25, 1) ORDER BY day) AS pm25,
+               list(stations ORDER BY day) FILTER (source = 'local') AS stations
+        FROM calendar LEFT JOIN values_by_day USING (city, source, day)
+        GROUP BY ALL ORDER BY ALL""",
+    "months": """
+        SELECT city, source, year, month, round(pm25, 1) AS pm25, days
+        FROM report_month ORDER BY ALL""",
+    "positions": """
+        SELECT location_id AS id, lat, lon FROM station_coverage ORDER BY id""",
+    "station_months": """
+        SELECT location_id AS id, min(month) AS start,
+               list(CAST(days AS INTEGER) ORDER BY month) AS days
+        FROM (
+            SELECT location_id, CAST(unnest(every_month) AS DATE) AS month
+            FROM (
+                SELECT location_id,
+                       generate_series(min(month), max(month), INTERVAL 1 MONTH) AS every_month
+                FROM report_station_month GROUP BY ALL
+            )
+        ) LEFT JOIN report_station_month USING (location_id, month)
+        GROUP BY ALL ORDER BY id""",
+    # The last 120 mornings, for the chart of estimates next to what was measured later.
+    "replay": """
+        SELECT city, ahead, list(CAST(morning + ahead AS VARCHAR) ORDER BY morning) AS day,
+               list(round(actual, 1) ORDER BY morning) AS actual,
+               list(round(estimate, 1) ORDER BY morning) AS estimate,
+               list(round(low, 1) ORDER BY morning) AS low,
+               list(round(high, 1) ORDER BY morning) AS high
+        FROM outlook_replay
+        WHERE as_issued AND ahead IN (0, 1, 3)
+          AND morning > (SELECT max(morning) FROM outlook_replay) - 120
+        GROUP BY ALL ORDER BY ALL""",
 }
 
 
@@ -49,21 +92,24 @@ def rows(con, query: str) -> list[dict]:
 
 def run(con) -> None:
     run_sql(con, "30_reports.sql")
-    data = {name: rows(con, query) for name, query in QUERIES.items()}
-    data["readings"] = rows(
+    [readings] = rows(
         con,
-        "SELECT count(*) AS n, CAST(max(measured_at) AS VARCHAR) AS newest FROM raw_measurement",
-    )[0]
-    data["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
+        "SELECT count(*) AS count, CAST(max(measured_at) AS VARCHAR) AS newest "
+        "FROM raw_measurement",
+    )
+    summary = {
+        "built_at": pd.Timestamp.now(tz=TIMEZONE).strftime("%Y-%m-%d %H:%M"),
+        "readings": readings,
+        **{name: rows(con, query) for name, query in SUMMARY.items()},
+    }
+    reports.write("summary", summary)
 
-    REPORTS_DIR.mkdir(exist_ok=True)
-    summary = {k: v for k, v in data.items() if k not in ("daily", "months", "stations")}
-    (REPORTS_DIR / "summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    data["forecast"] = json.loads((REPORTS_DIR / "forecast.json").read_text(encoding="utf-8"))
+    page = {
+        **reports.read("summary"),
+        **{name: rows(con, query) for name, query in PAGE.items()},
+        "forecast": reports.read("forecast"),
+        "outlook": reports.read("outlook"),
+    }
     # A script instead of a .json file, so the page also opens by double-click (file://).
-    DASHBOARD_DATA.write_text(
-        "window.VNAIR = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n",
-        encoding="utf-8",
-    )
+    text = json.dumps(reports.tidy(page), ensure_ascii=False, separators=(",", ":"), default=str)
+    DASHBOARD_DATA.write_text(f"window.VNAIR = {text};\n", encoding="utf-8")

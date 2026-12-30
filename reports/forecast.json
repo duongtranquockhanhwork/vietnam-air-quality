@@ -6,8 +6,8 @@
         {
           "model": "persistence",
           "label": "Tomorrow equals today",
-          "mae": 12.986410709499008,
-          "rmse": 19.00677626436374,
+          "mae": 12.9864,
+          "rmse": 19.0068,
           "skill": 0.0,
           "skill_ci": [
             0.0,
@@ -17,67 +17,67 @@
         {
           "model": "mean7",
           "label": "Mean of the last 7 days",
-          "mae": 16.144819831929155,
-          "rmse": 22.609791125084744,
-          "skill": -0.24320878132399626,
+          "mae": 16.1448,
+          "rmse": 22.6098,
+          "skill": -0.2432,
           "skill_ci": [
-            -0.31613060286242234,
-            -0.17323855003312322
+            -0.3161,
+            -0.1732
           ]
         },
         {
           "model": "climatology",
           "label": "Usual level for the month",
-          "mae": 17.534038555711337,
-          "rmse": 25.13107331814972,
-          "skill": -0.35018358405112915,
+          "mae": 17.534,
+          "rmse": 25.1311,
+          "skill": -0.3502,
           "skill_ci": [
-            -0.45197625371013944,
-            -0.26027339000215494
+            -0.452,
+            -0.2603
           ]
         },
         {
           "model": "ridge",
           "label": "Ridge, PM2.5 history",
-          "mae": 10.692450313341832,
-          "rmse": 15.466973395807257,
-          "skill": 0.1766431423949376,
+          "mae": 10.6925,
+          "rmse": 15.467,
+          "skill": 0.1766,
           "skill_ci": [
-            0.14030044438699452,
-            0.20987578301463458
+            0.1403,
+            0.2099
           ]
         },
         {
           "model": "boosting",
           "label": "Boosted trees, PM2.5 history",
-          "mae": 11.395066206103682,
-          "rmse": 16.51307978008595,
-          "skill": 0.12253920956244868,
+          "mae": 11.3816,
+          "rmse": 16.5241,
+          "skill": 0.1236,
           "skill_ci": [
-            0.08273097211673713,
-            0.15981317550213664
+            0.0837,
+            0.1603
           ]
         },
         {
           "model": "ridge_weather",
           "label": "Ridge, history + today's weather",
-          "mae": 10.137970892948488,
-          "rmse": 14.510987104964054,
-          "skill": 0.21934003784948886,
+          "mae": 10.138,
+          "rmse": 14.511,
+          "skill": 0.2193,
           "skill_ci": [
-            0.1812279645387671,
-            0.2503575246463446
+            0.1812,
+            0.2504
           ]
         },
         {
           "model": "ridge_oracle",
           "label": "Ridge, history + tomorrow's actual weather",
-          "mae": 8.550491916932671,
-          "rmse": 12.106433840948247,
-          "skill": 0.3415815879996503,
+          "mae": 8.5505,
+          "rmse": 12.1064,
+          "skill": 0.3416,
           "skill_ci": [
-            0.3041614549692249,
-            0.37545631725629364
+            0.3042,
+            0.3755
           ]
         }
       ],
@@ -86,50 +86,50 @@
           "year": 2019,
           "days": 193,
           "train_days": 575,
-          "persistence_mae": 16.122120749233602,
-          "model_mae": 13.509394172837677
+          "persistence_mae": 16.1221,
+          "model_mae": 13.5094
         },
         {
           "year": 2020,
           "days": 312,
           "train_days": 788,
-          "persistence_mae": 12.912892060424955,
-          "model_mae": 10.137587100923902
+          "persistence_mae": 12.9129,
+          "model_mae": 10.1376
         },
         {
           "year": 2021,
           "days": 190,
           "train_days": 1124,
-          "persistence_mae": 13.312446003018083,
-          "model_mae": 11.380106440138714
+          "persistence_mae": 13.3124,
+          "model_mae": 11.3801
         },
         {
           "year": 2022,
           "days": 111,
           "train_days": 1328,
-          "persistence_mae": 14.592243104199627,
-          "model_mae": 11.88219263570568
+          "persistence_mae": 14.5922,
+          "model_mae": 11.8822
         },
         {
           "year": 2023,
           "days": 221,
           "train_days": 1456,
-          "persistence_mae": 10.254246437444039,
-          "model_mae": 9.132258448898105
+          "persistence_mae": 10.2542,
+          "model_mae": 9.1323
         },
         {
           "year": 2024,
           "days": 295,
           "train_days": 1690,
-          "persistence_mae": 11.031810672423674,
-          "model_mae": 8.608523209408158
+          "persistence_mae": 11.0318,
+          "model_mae": 8.6085
         },
         {
           "year": 2025,
           "days": 92,
           "train_days": 1992,
-          "persistence_mae": 16.877356299969723,
-          "model_mae": 14.239102413563568
+          "persistence_mae": 16.8774,
+          "model_mae": 14.2391
         }
       ]
     },
@@ -139,8 +139,8 @@
         {
           "model": "persistence",
           "label": "Tomorrow equals today",
-          "mae": 5.432364723282422,
-          "rmse": 7.471238049184492,
+          "mae": 5.4324,
+          "rmse": 7.4712,
           "skill": 0.0,
           "skill_ci": [
             0.0,
@@ -150,67 +150,67 @@
         {
           "model": "mean7",
           "label": "Mean of the last 7 days",
-          "mae": 6.197484445868909,
-          "rmse": 8.198456100783087,
-          "skill": -0.14084468947883444,
+          "mae": 6.1975,
+          "rmse": 8.1985,
+          "skill": -0.1408,
           "skill_ci": [
-            -0.21247065065775497,
-            -0.07656756819475243
+            -0.2125,
+            -0.0766
           ]
         },
         {
           "model": "climatology",
           "label": "Usual level for the month",
-          "mae": 7.93996640132125,
-          "rmse": 10.250261768902607,
-          "skill": -0.4616040722176784,
+          "mae": 7.94,
+          "rmse": 10.2503,
+          "skill": -0.4616,
           "skill_ci": [
-            -0.6239908439932496,
-            -0.32424405911111365
+            -0.624,
+            -0.3242
           ]
         },
         {
           "model": "ridge",
           "label": "Ridge, PM2.5 history",
-          "mae": 4.758322509157475,
-          "rmse": 6.400157531613719,
-          "skill": 0.12407896900517157,
+          "mae": 4.7583,
+          "rmse": 6.4002,
+          "skill": 0.1241,
           "skill_ci": [
-            0.08191906494647407,
-            0.16453142989439837
+            0.0819,
+            0.1645
           ]
         },
         {
           "model": "boosting",
           "label": "Boosted trees, PM2.5 history",
-          "mae": 5.245352041138032,
-          "rmse": 7.020788116940626,
-          "skill": 0.034425649173163486,
+          "mae": 5.242,
+          "rmse": 7.0133,
+          "skill": 0.035,
           "skill_ci": [
-            -0.01269251941322213,
-            0.07525539706937137
+            -0.0124,
+            0.0772
           ]
         },
         {
           "model": "ridge_weather",
           "label": "Ridge, history + today's weather",
-          "mae": 4.741095085301458,
-          "rmse": 6.2965740876569765,
-          "skill": 0.12725022585804502,
+          "mae": 4.7411,
+          "rmse": 6.2966,
+          "skill": 0.1273,
           "skill_ci": [
-            0.08307292303439313,
-            0.16849900866492287
+            0.0831,
+            0.1685
           ]
         },
         {
           "model": "ridge_oracle",
           "label": "Ridge, history + tomorrow's actual weather",
-          "mae": 4.394311908111096,
-          "rmse": 5.910226544273134,
-          "skill": 0.19108673074220595,
+          "mae": 4.3943,
+          "rmse": 5.9102,
+          "skill": 0.1911,
           "skill_ci": [
-            0.14795861834225468,
-            0.23290278360392083
+            0.148,
+            0.2329
           ]
         }
       ],
@@ -219,36 +219,36 @@
           "year": 2019,
           "days": 285,
           "train_days": 592,
-          "persistence_mae": 5.373378911358558,
-          "model_mae": 4.934776237746326
+          "persistence_mae": 5.3734,
+          "model_mae": 4.9348
         },
         {
           "year": 2020,
           "days": 331,
           "train_days": 893,
-          "persistence_mae": 5.672221204169326,
-          "model_mae": 4.848206917762479
+          "persistence_mae": 5.6722,
+          "model_mae": 4.8482
         },
         {
           "year": 2021,
           "days": 290,
           "train_days": 1239,
-          "persistence_mae": 5.179060177703357,
-          "model_mae": 4.593198637632735
+          "persistence_mae": 5.1791,
+          "model_mae": 4.5932
         },
         {
           "year": 2022,
           "days": 131,
           "train_days": 1552,
-          "persistence_mae": 5.87825178196071,
-          "model_mae": 5.1186555312893995
+          "persistence_mae": 5.8783,
+          "model_mae": 5.1187
         },
         {
           "year": 2023,
           "days": 94,
           "train_days": 1701,
-          "persistence_mae": 4.926679348344231,
-          "model_mae": 3.914080434123585
+          "persistence_mae": 4.9267,
+          "model_mae": 3.9141
         }
       ]
     }
@@ -257,132 +257,80 @@
     {
       "city": "Hanoi",
       "station": "Luu Quang Vu",
-      "days": 224,
-      "persistence_mae": 6.5375693454231,
-      "model_mae": 5.886528906191743,
-      "skill": 0.0995844793121996,
+      "days": 215,
+      "persistence_mae": 6.7599,
+      "model_mae": 5.9645,
+      "skill": 0.1177,
       "skill_ci": [
-        0.001336430261281583,
-        0.18563647493310634
+        0.0145,
+        0.1954
       ],
-      "range_coverage": 0.8348214285714286
+      "range_coverage": 0.8372
     },
     {
       "city": "Hanoi",
       "station": "556 Nguyen Van Cu",
       "days": 299,
-      "persistence_mae": 11.989979440004651,
-      "model_mae": 10.291768988138902,
-      "skill": 0.14163581016658444,
+      "persistence_mae": 11.99,
+      "model_mae": 10.2918,
+      "skill": 0.1416,
       "skill_ci": [
-        0.05511686675183853,
-        0.22041062915887083
+        0.0551,
+        0.2204
       ],
-      "range_coverage": 0.782608695652174
+      "range_coverage": 0.7826
     },
     {
       "city": "Hanoi",
       "station": "Nhan Chinh Park",
-      "days": 502,
-      "persistence_mae": 9.673211243717121,
-      "model_mae": 7.535133341653029,
-      "skill": 0.22103082918330796,
+      "days": 503,
+      "persistence_mae": 9.6761,
+      "model_mae": 7.5208,
+      "skill": 0.2227,
       "skill_ci": [
-        0.17661779431679686,
-        0.2612728090477144
+        0.1786,
+        0.2638
       ],
-      "range_coverage": 0.8207171314741036
+      "range_coverage": 0.8211
     },
     {
       "city": "Hanoi",
       "station": "HUST, Giai Phong",
-      "days": 454,
-      "persistence_mae": 11.878425802142383,
-      "model_mae": 9.668131488476655,
-      "skill": 0.18607636655583437,
+      "days": 455,
+      "persistence_mae": 11.8791,
+      "model_mae": 9.6627,
+      "skill": 0.1866,
       "skill_ci": [
-        0.1251544453476658,
-        0.24082428481523283
+        0.1252,
+        0.2408
       ],
-      "range_coverage": 0.7863436123348018
+      "range_coverage": 0.7868
     },
     {
       "city": "Hanoi",
       "station": "Ocean Park",
       "days": 382,
-      "persistence_mae": 15.19753563908278,
-      "model_mae": 12.623327633290872,
-      "skill": 0.16938325179326708,
+      "persistence_mae": 15.1975,
+      "model_mae": 12.6233,
+      "skill": 0.1694,
       "skill_ci": [
-        0.10441469315243285,
-        0.22841831192518644
+        0.1044,
+        0.2284
       ],
-      "range_coverage": 0.7905759162303665
+      "range_coverage": 0.7906
     },
     {
       "city": "Ho Chi Minh City",
       "station": "CMT8 street",
-      "days": 574,
-      "persistence_mae": 6.486904416448503,
-      "model_mae": 5.683518225860892,
-      "skill": 0.12384739145385082,
+      "days": 575,
+      "persistence_mae": 6.4917,
+      "model_mae": 5.6876,
+      "skill": 0.1239,
       "skill_ci": [
-        0.09217814379566194,
-        0.15532939879301952
+        0.0923,
+        0.1553
       ],
-      "range_coverage": 0.8275261324041812
-    }
-  ],
-  "latest": [
-    {
-      "city": "Hanoi",
-      "station": "Luu Quang Vu",
-      "from_day": "2026-12-19",
-      "for_day": "2026-12-20",
-      "today": 8.864285714285717,
-      "forecast": 12.816621982194343,
-      "low": 8.513377341223004,
-      "high": 18.90760537027621
-    },
-    {
-      "city": "Hanoi",
-      "station": "Nhan Chinh Park",
-      "from_day": "2026-12-25",
-      "for_day": "2026-12-26",
-      "today": 20.577499999999997,
-      "forecast": 31.376091768199313,
-      "low": 21.292422722563824,
-      "high": 45.64891745491588
-    },
-    {
-      "city": "Hanoi",
-      "station": "HUST, Giai Phong",
-      "from_day": "2026-12-25",
-      "for_day": "2026-12-26",
-      "today": 25.167826086956516,
-      "forecast": 30.14474605502466,
-      "low": 20.44458477621021,
-      "high": 43.87473961579914
-    },
-    {
-      "city": "Hanoi",
-      "station": "Ocean Park",
-      "from_day": "2026-12-15",
-      "for_day": "2026-12-16",
-      "today": 41.31666666666667,
-      "forecast": 42.19139465953548,
-      "low": 28.739254343020463,
-      "high": 61.23208837746094
-    },
-    {
-      "city": "Ho Chi Minh City",
-      "station": "CMT8 street",
-      "from_day": "2026-12-25",
-      "for_day": "2026-12-26",
-      "today": 28.57083333333333,
-      "forecast": 27.348961957476718,
-      "low": 19.658553126636264,
-      "high": 37.28673206658042
+      "range_coverage": 0.8261
     }
   ]
 }

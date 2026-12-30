@@ -26,7 +26,12 @@ CREATE TABLE IF NOT EXISTS raw_grid (
     source_key VARCHAR
 );
 
-CREATE TABLE IF NOT EXISTS dim_station (
-    location_id INTEGER, name VARCHAR, city VARCHAR, kind VARCHAR, valid_from DATE
+-- CAMS forecasts as they were issued. raw_grid keeps only the newest value for each hour, so it
+-- cannot tell what was known on an earlier morning.
+CREATE TABLE IF NOT EXISTS raw_forecast (
+    city       VARCHAR,
+    run_at     TIMESTAMPTZ,
+    valid_at   TIMESTAMPTZ,
+    value      DOUBLE,
+    source_key VARCHAR
 );
-CREATE TABLE IF NOT EXISTS dim_city (city VARCHAR, lat DOUBLE, lon DOUBLE);

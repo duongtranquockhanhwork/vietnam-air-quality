@@ -41,7 +41,7 @@ ERA5 = Dataset(
 )
 
 
-def start_time(key: str, chunk_hours: int) -> pd.Timestamp | None:
+def start_time(key: str, chunk_hours: int) -> pd.Timestamp:
     """Files are either `year_2020.om` or `chunk_904.om` (counted from 1970)."""
     kind, number = re.search(r"/(year|chunk)_(\d+)\.om$", key).groups()
     if kind == "year":
@@ -49,22 +49,38 @@ def start_time(key: str, chunk_hours: int) -> pd.Timestamp | None:
     return pd.Timestamp(int(number) * chunk_hours * 3600, unit="s", tz="UTC")
 
 
+def run_time(key: str) -> pd.Timestamp | None:
+    """Start of a CAMS run, or None for files that are not needed.
+
+    Only the 12:00 UTC runs are used: they are the newest ones available in the Vietnamese
+    morning, when the daily update runs.
+    """
+    match = re.search(r"/(\d{4})/(\d{2})/(\d{2})/1200Z/pm2_5\.om$", key)
+    return pd.Timestamp("-".join(match.groups()) + " 12:00", tz="UTC") if match else None
+
+
 def grid_index(city: City, degrees: float) -> tuple[int, int]:
     """Row and column of the nearest cell; the grid starts at 90°S, 180°W."""
     return round((city.lat + 90) / degrees), round((city.lon + 180) / degrees)
 
 
-def read_file(dataset: Dataset, variable: str, key: str, cities: list[City]) -> pd.DataFrame:
+def cities_signature(cities: list[City]) -> str:
+    """Adding or moving a city changes the signature, which reloads the files."""
+    points = [(c.name, c.lat, c.lon) for c in cities]
+    return "-" + hashlib.sha1(repr(points).encode()).hexdigest()[:8]
+
+
+def read_cities(
+    key: str, start: pd.Timestamp, degrees: float, cities: list[City]
+) -> pd.DataFrame:
+    """Hourly values at each city, read from one file that begins at `start`."""
     filesystem = fsspec.filesystem("s3", anon=True)
     reader = OmFileReader.from_fsspec(filesystem, f"{BUCKET}/{key}")
-    start = start_time(key, dataset.chunk_hours)
     parts = []
     for city in cities:
-        row, col = grid_index(city, dataset.degrees)
+        row, col = grid_index(city, degrees)
         values = np.asarray(reader[row, col, slice(None)], dtype="float64").ravel()
         parts.append(pd.DataFrame({
-            "dataset": dataset.name,
-            "variable": variable,
             "city": city.name,
             "valid_at": pd.date_range(start, periods=len(values), freq="h"),
             "value": values,
@@ -74,8 +90,8 @@ def read_file(dataset: Dataset, variable: str, key: str, cities: list[City]) -> 
 
 
 def ingest(con, dataset: Dataset, cities: list[City]) -> int:
-    # Adding or moving a city changes the signature, which reloads the files.
-    signature = "-" + hashlib.sha1(repr(cities).encode()).hexdigest()[:8]
+    """Load the merged series: for each hour, the value from the newest run that covers it."""
+    signature = cities_signature(cities)
     first = pd.Timestamp(year=dataset.first_year, month=1, day=1, tz="UTC")
     jobs = []
     for variable in dataset.variables:
@@ -87,8 +103,34 @@ def ingest(con, dataset: Dataset, cities: list[City]) -> int:
         jobs += [(variable, o) for o in db.pending(con, objects, signature)]
     log.info("%s: %d files to read", dataset.name, len(jobs))
 
+    def read(job: tuple[str, s3.S3Object]) -> pd.DataFrame:
+        variable, obj = job
+        start = start_time(obj.key, dataset.chunk_hours)
+        frame = read_cities(obj.key, start, dataset.degrees, cities)
+        return frame.assign(dataset=dataset.name, variable=variable)
+
     with ThreadPoolExecutor(WORKERS) as pool:
-        frames = pool.map(lambda job: read_file(dataset, job[0], job[1].key, cities), jobs)
-        for (_, obj), frame in zip(jobs, frames, strict=True):
+        for (_, obj), frame in zip(jobs, pool.map(read, jobs), strict=True):
             db.replace_files(con, "raw_grid", frame, [obj], signature)
     return len(jobs)
+
+
+def ingest_runs(con, cities: list[City]) -> int:
+    """Load CAMS forecasts as they were issued, one file per run.
+
+    The bucket keeps about three months of runs, so the warehouse slowly collects a longer
+    record than can be downloaded.
+    """
+    signature = cities_signature(cities)
+    objects = [o for o in s3.list_objects(BUCKET, "data_run/cams_global/") if run_time(o.key)]
+    todo = db.pending(con, objects, signature)
+    log.info("CAMS runs: %d in the archive, %d to read", len(objects), len(todo))
+
+    def read(obj: s3.S3Object) -> pd.DataFrame:
+        start = run_time(obj.key)
+        return read_cities(obj.key, start, CAMS.degrees, cities).assign(run_at=start)
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for obj, frame in zip(todo, pool.map(read, todo), strict=True):
+            db.replace_files(con, "raw_forecast", frame, [obj], signature)
+    return len(todo)

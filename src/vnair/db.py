@@ -25,14 +25,17 @@ def run_sql(con: duckdb.DuckDBPyConnection, name: str) -> None:
 def load_dimensions(con: duckdb.DuckDBPyConnection, sources: Sources) -> None:
     """Replace the station and city tables with what the config file says."""
     con.execute("BEGIN")
-    con.execute("DELETE FROM dim_station")
-    con.execute("DELETE FROM dim_city")
+    con.execute(
+        "CREATE OR REPLACE TABLE dim_station (location_id INTEGER, name VARCHAR, name_vi VARCHAR, "
+        "city VARCHAR, kind VARCHAR, valid_from DATE)"
+    )
+    con.execute("CREATE OR REPLACE TABLE dim_city (city VARCHAR, name_vi VARCHAR)")
     con.executemany(
-        "INSERT INTO dim_station VALUES (?, ?, ?, ?, ?)",
-        [[s.id, s.name, s.city, s.kind, s.valid_from] for s in sources.stations],
+        "INSERT INTO dim_station VALUES (?, ?, ?, ?, ?, ?)",
+        [[s.id, s.name, s.name_vi, s.city, s.kind, s.valid_from] for s in sources.stations],
     )
     con.executemany(
-        "INSERT INTO dim_city VALUES (?, ?, ?)", [[c.name, c.lat, c.lon] for c in sources.cities]
+        "INSERT INTO dim_city VALUES (?, ?)", [[c.name, c.name_vi] for c in sources.cities]
     )
     con.execute("COMMIT")
 

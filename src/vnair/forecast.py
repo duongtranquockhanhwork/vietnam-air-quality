@@ -1,16 +1,15 @@
-"""Forecast tomorrow's mean PM2.5 and test it against simple baselines.
+"""Can tomorrow's mean PM2.5 be predicted from past readings alone, better than by guessing?
 
 The forecast is made at midnight, when day D has ended, for day D+1.
 
-Three steps:
+Two tests:
 1. backtest  - rolling origin on the long US monitor records: train on every year before
                the test year, predict that year, move on. Data is never shuffled.
-2. transfer  - train on the US monitors, predict other sensors in 2025-26 that the model
-               has never seen.
-3. latest    - predict the day after the last archived day.
-"""
+2. transfer  - train on the US monitors, predict other sensors from May 2025 on that the
+               model has never seen.
 
-import json
+This is an experiment. The estimates shown on the page come from outlook.py.
+"""
 
 import numpy as np
 import pandas as pd
@@ -20,14 +19,13 @@ from sklearn.linear_model import RidgeCV
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .config import REPORTS_DIR
+from . import reports
 
 REFERENCE_STATIONS = {"Hanoi": 7441, "Ho Chi Minh City": 7440}
 FIRST_TEST_YEAR = 2019
 MIN_TEST_DAYS = 60
-MAX_AGE_DAYS = 14
 TRANSFER_START = "2025-05-01"  # after the last day of both US monitors
-DEPLOYED = "ridge"
+CHOSEN = "ridge"
 
 HISTORY = [
     "today", "evening", "lag1", "lag2", "lag3", "lag6", "mean3", "mean7", "season_sin",
@@ -177,8 +175,7 @@ def _daily(con, station_id: int) -> pd.DataFrame:
 
 
 def run(con) -> dict:
-    report = {"backtest": {}, "transfer": [], "latest": []}
-    newest = pd.Timestamp(con.execute("SELECT max(day) FROM station_day").fetchall()[0][0])
+    report = {"backtest": {}, "transfer": []}
     for city, station_id in REFERENCE_STATIONS.items():
         weather = con.execute("SELECT * FROM weather_day WHERE city = ?", [city]).df()
         reference = build_features(_daily(con, station_id), weather)
@@ -186,7 +183,7 @@ def run(con) -> dict:
         by_year = [
             {"year": int(year), "days": len(fold), "train_days": int(fold["train_days"].iloc[0]),
              "persistence_mae": float((fold["persistence"] - fold["actual"]).abs().mean()),
-             "model_mae": float((fold[DEPLOYED] - fold["actual"]).abs().mean())}
+             "model_mae": float((fold[CHOSEN] - fold["actual"]).abs().mean())}
             for year, fold in tested.groupby("year")
         ]
         report["backtest"][city] = {
@@ -195,10 +192,10 @@ def run(con) -> dict:
             "by_year": by_year,
         }
 
-        # Ratio of actual to predicted in the backtest gives an 80% range for new forecasts.
-        ratio = (tested["actual"] + 1) / (tested[DEPLOYED] + 1)
+        # Ratio of actual to predicted in the backtest gives an 80% range for new predictions.
+        ratio = (tested["actual"] + 1) / (tested[CHOSEN] + 1)
         low, high = (float(q) for q in np.quantile(ratio, [0.1, 0.9]))
-        model = fit(DEPLOYED, reference)
+        model = fit(CHOSEN, reference)
 
         others = con.execute(
             "SELECT location_id, name FROM station_coverage WHERE city = ? AND usable "
@@ -207,38 +204,23 @@ def run(con) -> dict:
         ).fetchall()
         for other_id, name in others:
             rows = build_features(_daily(con, other_id))
-            rows = rows[rows.index >= TRANSFER_START]
-            scored = rows[rows["target"].notna()]
+            scored = rows[(rows.index >= TRANSFER_START) & rows["target"].notna()]
             if len(scored) < MIN_TEST_DAYS:
                 continue
             result = pd.DataFrame({
                 "persistence": np.expm1(scored["today"]),
-                DEPLOYED: predict(DEPLOYED, model, scored),
+                CHOSEN: predict(CHOSEN, model, scored),
                 "actual": scored["target"],
             })
             inside = result["actual"].between(
-                (result[DEPLOYED] + 1) * low - 1, (result[DEPLOYED] + 1) * high - 1
+                (result[CHOSEN] + 1) * low - 1, (result[CHOSEN] + 1) * high - 1
             )
-            baseline, ridge = score(result, ["persistence", DEPLOYED])
+            baseline, ridge = score(result, ["persistence", CHOSEN])
             report["transfer"].append({
                 "city": city, "station": name, "days": len(result),
                 "persistence_mae": baseline["mae"], "model_mae": ridge["mae"],
                 "skill": ridge["skill"], "skill_ci": ridge["skill_ci"],
                 "range_coverage": float(inside.mean()),
             })
-            last = rows.iloc[[-1]]
-            if newest - last.index[0] > pd.Timedelta(days=MAX_AGE_DAYS):
-                continue  # the station has stopped reporting
-            value = float(predict(DEPLOYED, model, last)[0])
-            report["latest"].append({
-                "city": city, "station": name,
-                "from_day": str(last.index[0].date()),
-                "for_day": str((last.index[0] + pd.Timedelta(days=1)).date()),
-                "today": float(np.expm1(last["today"].iloc[0])), "forecast": value,
-                "low": max((value + 1) * low - 1, 0), "high": (value + 1) * high - 1,
-            })
-    REPORTS_DIR.mkdir(exist_ok=True)
-    (REPORTS_DIR / "forecast.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    reports.write("forecast", report)
     return report

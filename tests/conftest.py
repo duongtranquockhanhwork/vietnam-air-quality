@@ -6,10 +6,12 @@ from vnair.config import City, Sources, Station
 
 SOURCES = Sources(
     stations=[
-        Station(1, "Monitor", "Hanoi", "reference"),
-        Station(2, "Moved sensor", "Hanoi", "community", pd.Timestamp("2025-01-10").date()),
+        Station(1, "Monitor", "Máy đo", "Hanoi", "reference"),
+        Station(2, "Moved", "Đã dời", "Hanoi", "community", pd.Timestamp("2025-01-10").date()),
+        Station(3, "Third", "Thứ ba", "Hanoi", "network"),
+        Station(4, "Fourth", "Thứ tư", "Hanoi", "network"),
     ],
-    cities=[City("Hanoi", 21.03, 105.85)],
+    cities=[City("Hanoi", "Hà Nội", 21.03, 105.85)],
 )
 
 

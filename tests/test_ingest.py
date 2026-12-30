@@ -4,10 +4,11 @@ import pandas as pd
 import pytest
 
 from vnair import db, s3
+from vnair import ingest_openmeteo as openmeteo
 from vnair.config import City, load_sources
 from vnair.ingest_openaq import parse_file, to_frame
-from vnair.ingest_openmeteo import grid_index, start_time
 
+HANOI = City("Hanoi", "Hà Nội", 21.03, 105.85)
 HEADER = '"location_id","sensors_id","location","datetime","lat","lon",'
 HEADER += '"parameter","units","value"\n'
 ROW = '1,9,"Park, Main street-1","2025-01-20T01:00:00+07:00","21.0","105.8","{}","µg/m³","{}"\n'
@@ -83,14 +84,41 @@ def test_listing_is_paginated(monkeypatch):
 
 
 def test_file_names_map_to_start_times():
-    assert start_time("data/x/year_2020.om", 504) == pd.Timestamp("2020-01-01", tz="UTC")
-    assert start_time("data/x/chunk_2.om", 24) == pd.Timestamp("1970-01-03", tz="UTC")
+    assert openmeteo.start_time("data/x/year_2020.om", 504) == pd.Timestamp("2020-01-01", tz="UTC")
+    assert openmeteo.start_time("data/x/chunk_2.om", 24) == pd.Timestamp("1970-01-03", tz="UTC")
 
 
 def test_grid_index_is_the_nearest_cell():
-    row, col = grid_index(City("Hanoi", 21.03, 105.85), 0.4)
+    row, col = openmeteo.grid_index(HANOI, 0.4)
     assert abs(row * 0.4 - 90 - 21.03) <= 0.2
     assert abs(col * 0.4 - 180 - 105.85) <= 0.2
+
+
+def test_only_the_noon_runs_of_cams_are_used():
+    folder = "data_run/cams_global/2026/12/29"
+    assert openmeteo.run_time(f"{folder}/1200Z/pm2_5.om") == pd.Timestamp("2026-12-29 12:00Z")
+    assert openmeteo.run_time(f"{folder}/0000Z/pm2_5.om") is None
+    assert openmeteo.run_time(f"{folder}/1200Z/ozone.om") is None
+
+
+def test_each_cams_run_is_loaded_once(con, monkeypatch):
+    runs = [f"data_run/cams_global/2026/12/{day}/1200Z/pm2_5.om" for day in (28, 29)]
+    listing = [s3.S3Object(key, "v1", 1) for key in [*runs, "data_run/cams_global/latest.json"]]
+    monkeypatch.setattr(s3, "list_objects", lambda bucket, prefix: listing)
+    monkeypatch.setattr(openmeteo, "read_cities", lambda key, start, degrees, cities: (
+        pd.DataFrame({"city": "Hanoi", "valid_at": [start], "value": [40.0], "source_key": key})
+    ))
+    assert openmeteo.ingest_runs(con, [HANOI]) == 2
+    assert openmeteo.ingest_runs(con, [HANOI]) == 0
+    query = "SELECT count(*), count(DISTINCT run_at) FROM raw_forecast"
+    assert con.execute(query).fetchone() == (2, 2)
+
+
+def test_renaming_a_city_in_vietnamese_does_not_reload_its_data():
+    renamed = City("Hanoi", "Thủ đô", HANOI.lat, HANOI.lon)
+    moved = City("Hanoi", "Hà Nội", HANOI.lat, HANOI.lon + 1)
+    assert openmeteo.cities_signature([renamed]) == openmeteo.cities_signature([HANOI])
+    assert openmeteo.cities_signature([moved]) != openmeteo.cities_signature([HANOI])
 
 
 def test_shipped_config_is_valid():

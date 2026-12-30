@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from vnair import transform
+from vnair import db, transform
 
 
 def hours(con, station=1):
@@ -76,6 +76,33 @@ def test_readings_from_the_old_address_are_dropped(con, add_readings):
     add_readings([30], station=2, start="2025-01-20 12:00")
     transform.build(con)
     assert hours(con, 2) == [(None, "before_move"), (None, "before_move"), (30, None)]
+
+
+@pytest.mark.parametrize(("others", "rejected"), [
+    ((60, 70), True),   # a dusty day everywhere except at one station
+    ((12, 14), False),  # a clean day: a low value is believable
+    ((60, None), False),  # only one other station, so nobody can say which one is right
+])
+def test_day_far_below_the_other_stations_is_rejected(con, add_readings, others, rejected):
+    readings = {1: others[0], 2: others[1], 3: 3}
+    for station, level in readings.items():
+        if level is not None:
+            add_readings([level + hour % 3 for hour in range(24)], station=station)
+    transform.build(con)
+    assert {issue for _, issue in hours(con, 3)} == {"below_others" if rejected else None}
+    assert {issue for _, issue in hours(con, 1)} == {None}
+
+
+def test_station_difference_uses_the_same_days_only(con, add_readings):
+    levels = {2: [40] * 70, 3: [40] * 70, 4: [60] * 70 + [200] * 70}  # 4 ran on, in a dusty season
+    for station, days in levels.items():
+        values = [level + hour % 3 for level in days for hour in range(24)]
+        add_readings(values, station=station, start="2025-02-01 01:00")
+    transform.build(con)
+    con.execute("UPDATE station_coverage SET usable = true")
+    db.run_sql(con, "30_reports.sql")
+    query = "SELECT shared_days, round(difference, 2) FROM report_station WHERE location_id = 4"
+    assert con.execute(query).fetchone() == (70, 0.49)
 
 
 def test_check_reports_a_wrong_unit(con, add_readings):

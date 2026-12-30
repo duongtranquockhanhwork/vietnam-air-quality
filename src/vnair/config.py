@@ -17,6 +17,7 @@ TIMEZONE = "Asia/Ho_Chi_Minh"
 class Station:
     id: int
     name: str
+    name_vi: str
     city: str
     kind: str
     valid_from: date | None = None
@@ -25,6 +26,7 @@ class Station:
 @dataclass(frozen=True)
 class City:
     name: str
+    name_vi: str
     lat: float
     lon: float
 
